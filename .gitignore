@@ -1,0 +1,7 @@
+*.bak
+*.local.*
+quickCss.css
+custom.css
+After-Hours-v*.theme.css
+.DS_Store
+Thumbs.db
