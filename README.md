@@ -2,7 +2,7 @@
 
 Tema oscuro translúcido para Discord (Vencord, Vesktop, Equicord y similares) con paleta nocturna en tonos ciruela, violeta, rosa y acentos coral/oro. Funciona como un único archivo CSS autónomo sin scripts ni imágenes externas: si no configuras ningún fondo, usa el degradado `--ah-art` incluido en CSS puro.
 
-Versión actual del tema: `0.11.11`.
+Versión actual del tema: `0.11.12`.
 
 ## Qué incluye
 
@@ -49,8 +49,8 @@ Conversores soportados (opcionales): ImageMagick (`magick` o `convert`), `cwebp`
 
 ## Estado y limitaciones conocidas
 
-- **Probado en:** Linux (Hyprland) con Vencord. En `0.11.11` quedan coherentes el chat principal, titlebar, rail (`Home` e insignias numéricas), miembros, tarjetas `Activity`, etiquetas `APP`, composer, dock inferior y blur de Ajustes.
-- **Límites asumidos en `0.11.11`:** el menú desplegable del servidor (`Events / Members / Server Boosts`) y los botones inferiores `+` y Descubrir del rail conservan estilo nativo de Discord porque sus clases efectivas no se han inspeccionado con DevTools en vivo.
+- **Probado en:** Linux (Hyprland) con Vencord. En `0.11.12` quedan coherentes el chat principal, titlebar, rail (`Home` e insignias numéricas), miembros, tarjetas `Activity`, etiquetas `APP`, composer, dock inferior y blur de Ajustes.
+- **Límites asumidos en `0.11.12`:** el menú desplegable del servidor (`Events / Members / Server Boosts`) y los botones inferiores `+` y Descubrir del rail conservan estilo nativo de Discord porque sus clases efectivas no se han inspeccionado con DevTools en vivo.
 - **Sin validar todavía:** pantallas secundarias completas (perfil lateral en DM, llamadas con vídeo/pantalla compartida y pestañas de configuración tras los últimos ajustes) y ejecución real de `tools/ah-wallpaper` en macOS, Windows (Git Bash) y Flatpak.
 
 ## Procedencia y notas
