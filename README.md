@@ -1,60 +1,56 @@
 # After Hours (Discord)
 
-Tema oscuro translúcido para Discord (Vencord, Vesktop, Equicord y similares) con paleta nocturna en tonos ciruela, violeta, rosa y acentos coral/oro. Funciona como un único archivo CSS autónomo sin scripts ni imágenes externas: si no configuras ningún fondo, usa el degradado `--ah-art` incluido en CSS puro.
+Tema oscuro translúcido para Discord (Vencord, Vesktop, Equicord y similares) basado en *Translucence* de CapnKitten y recoloreado con la paleta nocturna de After Hours. No incluye fondos privados ni `data:image`: por defecto `--app-bg` es `none`.
 
-Versión actual del tema: `0.11.13`.
+Versión actual del tema: `11.4`.
 
 ## Qué incluye
 
-- `After-Hours.theme.css` — el tema completo (autónomo, `--ah-wallpaper: none;` por defecto).
-- `tools/ah-wallpaper` — utilidad opcional en Bash (`1.1.0`) para redimensionar/incrustar una imagen local en tu `quickCss.css` (o `custom.css`) sin tocar el `.theme.css`.
+- `After-Hours.theme.css` — hoja de estilos completa (`--app-bg: none;` por defecto).
+- `tools/set-discord-theme-wallpaper.sh` — script interactivo en Bash (`zenity` + `python3`) para elegir la instalación, una imagen local (`JPG`, `PNG` o `WebP`) y el desenfoque del fondo (`--wallpaper-blur` de `0` a `20px`).
 
 ## Instalar el tema
 
-1. Descarga `After-Hours.theme.css` en tu carpeta de temas del cliente (en Vencord: **Ajustes → Vencord → Themes → Open Themes Folder**).
-2. Actívalo desde la lista de temas locales y usa un tema oscuro de Discord (`Dark`, `Darker` o `Midnight`).
+1. Copia `After-Hours.theme.css` en tu carpeta de temas del cliente (en Vencord: **Ajustes → Vencord → Themes → Open Themes Folder**).
+2. Actívalo desde la lista de temas locales con un tema oscuro de Discord.
 3. Si prefieres añadirlo como tema online, usa el enlace *Raw*:
 
     https://raw.githubusercontent.com/apagani4/after-hours-discord/main/After-Hours.theme.css
 
-Para usar un fondo por URL o ajustar desenfoque y velo desde QuickCSS, puedes sobrescribir estas variables:
+Variables principales disponibles en `:root` (o desde QuickCSS):
 
-    html:root {
-      --ah-wallpaper: none;
-      --ah-wallpaper-blur: 1px;
-      --ah-wallpaper-shade: .12;
-      --ah-wallpaper-position: center;
-      --ah-wallpaper-size: cover;
+    :root {
+      --app-bg: none;
+      --wallpaper-blur: 0px;
+      --app-blur: 7px;
+      --app-margin: 24px;
+      --app-radius: 18px;
+      --main-rgb: 55,35,79;
+      --main-content-opacity: 0.30;
+      --sidebar-opacity: 0.68;
+      --accent-hue: 275;
+      --accent-saturation: 42%;
+      --accent-lightness: 53%;
     }
 
-## Usar un fondo local (`tools/ah-wallpaper`, opcional)
+## Cambiar el fondo local (`tools/set-discord-theme-wallpaper.sh`)
 
-El script guarda tu fondo como `data:` URI dentro de un bloque marcado (`/* AH-WALLPAPER-START */ ... /* AH-WALLPAPER-END */`) en `quickCss.css` o `custom.css`, crea copia `.bak` y no modifica el `.theme.css`.
+El script lee `After-Hours.theme.css` sin modificarlo, incrusta la foto como `data:` URI y escribe una copia en la carpeta de temas que elijas (requiere `zenity` y `python3`):
 
-    chmod +x tools/ah-wallpaper
+    chmod +x tools/set-discord-theme-wallpaper.sh
+    ./tools/set-discord-theme-wallpaper.sh
 
-    # Ver clientes detectados y estado actual
-    ./tools/ah-wallpaper --status
+Notas prácticas:
+- Si tu tema instalado es un enlace simbólico al repositorio, el script lo sustituye por un archivo normal para no ensuciar Git.
+- El script no redimensiona la imagen: usar fotos muy pesadas aumentará el tamaño del `.theme.css` instalado.
 
-    # Simular sin escribir archivos
-    ./tools/ah-wallpaper --dry-run /ruta/a/imagen.jpg 2px .18
+## Estado y versiones
 
-    # Aplicar (imagen, blur y shade)
-    ./tools/ah-wallpaper /ruta/a/imagen.jpg 2px .18
+- **Versión `11.4`:** pendiente de validación visual completa tras su publicación.
+- **Rama propia anterior (`0.11.13`):** conservada en el tag [`v0.11.13`](../../releases/tag/v0.11.13) junto con `tools/ah-wallpaper`.
 
-    # Quitar el fondo y volver a --ah-art
-    ./tools/ah-wallpaper --reset
+## Procedencia y licencia
 
-Conversores soportados (opcionales): ImageMagick (`magick` o `convert`), `cwebp` o `sips` en macOS. Sin conversores, incrusta directamente imágenes ligeras (600 KiB o menos) o con `--raw`. Si tu `quickCss.css` supera ~300 KiB, evita abrir el editor gráfico *Edit QuickCSS* en Discord.
-
-## Estado y limitaciones conocidas
-
-- **Probado en:** Linux (Hyprland) con Vencord. En `0.11.13` quedan coherentes el chat principal, titlebar, rail (`Home` e insignias numéricas), miembros, tarjetas `Activity`, etiquetas `APP`, composer, dock inferior y blur de Ajustes.
-- **Límites asumidos en `0.11.13`:** el menú desplegable del servidor (`Events / Members / Server Boosts`) y los botones inferiores `+` y Descubrir del rail conservan estilo nativo de Discord porque sus clases efectivas no se han inspeccionado con DevTools en vivo.
-- **Sin validar todavía:** pantallas secundarias completas (perfil lateral en DM, llamadas con vídeo/pantalla compartida y pestañas de configuración tras los últimos ajustes) y ejecución real de `tools/ah-wallpaper` en macOS, Windows (Git Bash) y Flatpak.
-
-## Procedencia y notas
-
-- La rama `0.11.x` está escrita desde cero como implementación CSS propia. La idea general de fondo configurable con blur y velo toma referencia conceptual de *Frosted Glass* de Gibbu; la rama histórica previa (`0.10.x`, no incluida aquí) derivaba de *Translucence* de CapnKitten.
+- La base de estilos de componentes de `11.4` procede de *Translucence* de CapnKitten. La regla `.bd-notice .bd-notice-close` referencia el icono `close.svg` de *Material-Discord* de CapnKitten.
+- El archivo `LICENSE` (MIT) aplica únicamente a los scripts, ajustes de paleta y documentación propios; el código e iconos de terceros conservan sus términos y autoría originales.
 - No se incluyen fondos con derechos de terceros ni capturas privadas.
-- Si encuentras algún fallo o tienes un ajuste concreto, puedes abrir un *issue* indicando tu cliente (Vencord, Vesktop, etc.) y sistema.
