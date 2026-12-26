@@ -37,12 +37,19 @@ else
 fi
 
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-theme_source="$script_dir/../After-Hours.theme.css"
+theme_name='After-Hours.theme.css'
+theme_file="$theme_dir/$theme_name"
+theme_source="$script_dir/../$theme_name"
 if [[ ! -f "$theme_source" ]]; then
-  zenity --error --text="No encuentro el tema junto al script:\n$theme_source"
-  exit 1
+  # A downloaded/copied script may not retain the repository layout. In that
+  # case, update the existing theme in the selected Vencord themes folder.
+  if [[ -f "$theme_file" ]]; then
+    theme_source="$theme_file"
+  else
+    zenity --error --text="No encuentro $theme_name junto al script ni en la carpeta de temas elegida. Copia el CSS del tema a esa carpeta y vuelve a intentarlo."
+    exit 1
+  fi
 fi
-theme_file="$theme_dir/$(basename "$theme_source")"
 if [[ -e "$theme_file" ]]; then
   if ! zenity --question --title='Actualizar tema' --text="Se actualizará $(basename "$theme_file") en la instalación elegida y se le aplicará la foto. ¿Continuar?"; then exit 0; fi
 fi
