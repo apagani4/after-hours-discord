@@ -86,10 +86,10 @@ try:
         css = f.read()
 except UnicodeDecodeError:
     raise SystemExit("El archivo elegido como tema no es texto CSS UTF-8. Vuelve a ejecutar el script y selecciona un archivo .css.")
-pattern = re.compile(r"(--app-bg\s*:\s*)(?:url\([^)]*\)|none)(\s*;)")
-css, count = pattern.subn(lambda m: m.group(1) + data_url + m.group(2), css, count=1)
+pattern = re.compile(r"(--app-bg\s*:\s*)(?:url\([^)]*\)|none)(\s*!important\s*)?(;)", re.IGNORECASE)
+css, count = pattern.subn(lambda m: m.group(1) + data_url + (m.group(2) or "") + m.group(3), css, count=1)
 if count != 1:
-    raise SystemExit("No encontré una declaración --app-bg compatible en ese CSS.")
+    raise SystemExit(f"No encontré una declaración --app-bg compatible en {source_path}. Actualiza el CSS del tema y vuelve a intentarlo.")
 blur_pattern = re.compile(r"(--wallpaper-blur\s*:\s*)[0-9.]+px(\s*;)")
 css, blur_count = blur_pattern.subn(lambda m: m.group(1) + blur + "px" + m.group(2), css, count=1)
 if blur_count != 1:
